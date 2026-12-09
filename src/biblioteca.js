@@ -56,30 +56,20 @@ function gerenciarBiblioteca(acoes, dados) {
                 break;
             }
 
+            // Busca de livros por título, ignorando maiúsculas e minúsculas
             case 'buscarPorTitulo': {
-                let resultadosBusca = [];
+                const termo = dadosAtuais.toLowerCase();
 
-                for (const livro of dadosBiblioteca.livros) {
-                    if (livro.titulo.toLowerCase().includes(dadosAtuais.toLowerCase())) {
-                        resultadosBusca.push(livro);
-                    }
-                }
+                const resultadosFiltrados = dadosBiblioteca.livros.filter(
+                    livro => livro.titulo.toLowerCase().includes(termo)
+                );
 
-                resultados.push(resultadosBusca);
+                resultados.push(resultadosFiltrados);
                 break;
             }
 
             case 'filtrarPorGenero': {
-                let resultadosFiltrados = [];
-
-                for (const livro of dadosBiblioteca.livros) {
-                    if (livro.genero.includes(dadosAtuais)) {
-                        resultadosFiltrados.push(livro);
-                    }
-                }
-
-                resultados.push(resultadosFiltrados);
-                break;
+                const resultadosFiltrados =
             }
 
             case 'marcarComoLido': {
