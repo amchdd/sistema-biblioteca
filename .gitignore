@@ -1,0 +1,29 @@
+# Dependências
+node_modules/
+
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Arquivos de build
+dist/
+build/
+
+# Logs
+*.log
+logs/
+
+# Testes
+coverage/
+
+# Cache
+.cache/
+
+# Editores
+.vscode/
+.idea/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
