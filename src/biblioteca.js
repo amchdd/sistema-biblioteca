@@ -1,4 +1,4 @@
-let dadosBiblioteca = {
+const dadosBiblioteca = {
     livros: [
         {
             id: 1,
@@ -22,7 +22,7 @@ let dadosBiblioteca = {
 };
 
 function gerenciarBiblioteca(acoes, dados) {
-    let resultados = [];
+    const resultados = [];
 
     for (let i = 0; i < acoes.length; i++) {
         const acaoAtual = acoes[i];
@@ -37,13 +37,16 @@ function gerenciarBiblioteca(acoes, dados) {
                 resultados.push(dadosBiblioteca.leitores);
                 break;
 
+            // Cadastra um livro com os dados informados e inicializa seu estado
             case 'adicionarLivro': {
+                const { titulo, autor, ano, genero } = dadosAtuais;
+
                 const novoLivro = {
                     id: dadosBiblioteca.livros.length + 1,
-                    titulo: dadosAtuais.titulo,
-                    autor: dadosAtuais.autor,
-                    ano: dadosAtuais.ano,
-                    genero: dadosAtuais.genero,
+                    titulo,
+                    autor,
+                    ano,
+                    genero,
                     lido: false,
                     avaliacao: 0,
                     emprestado: false,
@@ -106,8 +109,8 @@ function gerenciarBiblioteca(acoes, dados) {
             default:
                 resultados.push("Ação inválida!");
                 break;
-                }
             }
+        }
 
     return resultados;
 }
