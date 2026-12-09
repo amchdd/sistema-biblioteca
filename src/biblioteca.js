@@ -67,36 +67,28 @@ function gerenciarBiblioteca(acoes, dados) {
                 resultados.push(resultadosFiltrados);
                 break;
             }
-
+            
+            // Filtra livros pelo gênero informado
             case 'filtrarPorGenero': {
-                const resultadosFiltrados =
+                const resultadosFiltrados = dadosBiblioteca.livros.filter(
+                    livro => livro.genero.includes(dadosAtuais)
+                );
+
+                resultados.push(resultadosFiltrados);
+                break;
             }
 
             case 'marcarComoLido': {
                 const { idLivro, avaliacao } = dadosAtuais;
-                let encontrado = false;
 
-                for (const livro of dadosBiblioteca.livros) {
-                    if (livro.id === idLivro) {
-                        encontrado = true;
+                const livro = dadosBiblioteca.livros.find(
+                    livro => livro.id === idLivro
+                );
 
-                        if (avaliacao >= 1 && avaliacao <= 5) {
-                            livro.lido = true;
-                            livro.avaliacao = avaliacao;
-                            resultados.push("Livro marcado como lido!");
-                        } else {
-                            resultados.push("Avaliação inválida! Avalie entre 1 e 5.");
-                        }
-
-                        break;
-                    }
-                }
-
-                if (!encontrado) {
+                if (!livro) {
                     resultados.push("Livro não encontrado!");
+                    break;
                 }
-
-                break;
             }
 
             default:
