@@ -70,7 +70,7 @@ function gerenciarBiblioteca(acoes, dados) {
                 resultados.push(resultadosFiltrados);
                 break;
             }
-            
+
             // Filtra livros pelo gênero informado
             case 'filtrarPorGenero': {
                 const resultadosFiltrados = dadosBiblioteca.livros.filter(
@@ -109,8 +109,8 @@ function gerenciarBiblioteca(acoes, dados) {
             default:
                 resultados.push("Ação inválida!");
                 break;
-            }
         }
+    }
 
     return resultados;
 }
