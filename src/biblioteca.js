@@ -78,6 +78,7 @@ function gerenciarBiblioteca(acoes, dados) {
                 break;
             }
 
+            // Marca o livro como lido após validar sua existência e avaliação
             case 'marcarComoLido': {
                 const { idLivro, avaliacao } = dadosAtuais;
 
@@ -89,13 +90,24 @@ function gerenciarBiblioteca(acoes, dados) {
                     resultados.push("Livro não encontrado!");
                     break;
                 }
+
+                if (!(avaliacao >= 1 && avaliacao <= 5)) {
+                    resultados.push("Avaliação inválida! Avalie entre 1 e 5.");
+                    break;
+                }
+
+                livro.lido = true;
+                livro.avaliacao = avaliacao;
+
+                resultados.push("Livro marcado como lido!");
+                break;
             }
 
             default:
                 resultados.push("Ação inválida!");
                 break;
-        }
-    }
+                }
+            }
 
     return resultados;
 }
