@@ -30,7 +30,7 @@ As versões anteriores permanecerão disponíveis para consulta, permitindo anal
 | Versão | Escopo | Status |
 |---|---|---|
 | v0.1 | Implementação inicial em JavaScript | Concluída |
-| v0.2 | Métodos avançados de array e refatoração | Em desenvolvimento |
+| v0.2 | Métodos avançados de array e refatoração | Concluída |
 | v0.3 | Programação orientada a objetos | Planejada |
 | v0.4 | Migração para TypeScript | Planejada |
 | v0.5 | Backend com Node.js e API REST | Planejada |
