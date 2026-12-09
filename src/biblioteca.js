@@ -1,4 +1,4 @@
-let dadosBiblioteca = {
+const dadosBiblioteca = {
     livros: [
         {
             id: 1,
@@ -22,7 +22,7 @@ let dadosBiblioteca = {
 };
 
 function gerenciarBiblioteca(acoes, dados) {
-    let resultados = [];
+    const resultados = [];
 
     for (let i = 0; i < acoes.length; i++) {
         const acaoAtual = acoes[i];
@@ -37,13 +37,16 @@ function gerenciarBiblioteca(acoes, dados) {
                 resultados.push(dadosBiblioteca.leitores);
                 break;
 
+            // Cadastra um livro com os dados informados e inicializa seu estado
             case 'adicionarLivro': {
+                const { titulo, autor, ano, genero } = dadosAtuais;
+
                 const novoLivro = {
                     id: dadosBiblioteca.livros.length + 1,
-                    titulo: dadosAtuais.titulo,
-                    autor: dadosAtuais.autor,
-                    ano: dadosAtuais.ano,
-                    genero: dadosAtuais.genero,
+                    titulo,
+                    autor,
+                    ano,
+                    genero,
                     lido: false,
                     avaliacao: 0,
                     emprestado: false,
@@ -56,56 +59,50 @@ function gerenciarBiblioteca(acoes, dados) {
                 break;
             }
 
+            // Busca de livros por título, ignorando maiúsculas e minúsculas
             case 'buscarPorTitulo': {
-                let resultadosBusca = [];
+                const termo = dadosAtuais.toLowerCase();
 
-                for (const livro of dadosBiblioteca.livros) {
-                    if (livro.titulo.toLowerCase().includes(dadosAtuais.toLowerCase())) {
-                        resultadosBusca.push(livro);
-                    }
-                }
-
-                resultados.push(resultadosBusca);
-                break;
-            }
-
-            case 'filtrarPorGenero': {
-                let resultadosFiltrados = [];
-
-                for (const livro of dadosBiblioteca.livros) {
-                    if (livro.genero.includes(dadosAtuais)) {
-                        resultadosFiltrados.push(livro);
-                    }
-                }
+                const resultadosFiltrados = dadosBiblioteca.livros.filter(
+                    livro => livro.titulo.toLowerCase().includes(termo)
+                );
 
                 resultados.push(resultadosFiltrados);
                 break;
             }
 
+            // Filtra livros pelo gênero informado
+            case 'filtrarPorGenero': {
+                const resultadosFiltrados = dadosBiblioteca.livros.filter(
+                    livro => livro.genero.includes(dadosAtuais)
+                );
+
+                resultados.push(resultadosFiltrados);
+                break;
+            }
+
+            // Marca o livro como lido após validar sua existência e avaliação
             case 'marcarComoLido': {
                 const { idLivro, avaliacao } = dadosAtuais;
-                let encontrado = false;
 
-                for (const livro of dadosBiblioteca.livros) {
-                    if (livro.id === idLivro) {
-                        encontrado = true;
+                const livro = dadosBiblioteca.livros.find(
+                    livro => livro.id === idLivro
+                );
 
-                        if (avaliacao >= 1 && avaliacao <= 5) {
-                            livro.lido = true;
-                            livro.avaliacao = avaliacao;
-                            resultados.push("Livro marcado como lido!");
-                        } else {
-                            resultados.push("Avaliação inválida! Avalie entre 1 e 5.");
-                        }
-
-                        break;
-                    }
-                }
-
-                if (!encontrado) {
+                if (!livro) {
                     resultados.push("Livro não encontrado!");
+                    break;
                 }
 
+                if (!(avaliacao >= 1 && avaliacao <= 5)) {
+                    resultados.push("Avaliação inválida! Avalie entre 1 e 5.");
+                    break;
+                }
+
+                livro.lido = true;
+                livro.avaliacao = avaliacao;
+
+                resultados.push("Livro marcado como lido!");
                 break;
             }
 
