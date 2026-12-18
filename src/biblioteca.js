@@ -1,17 +1,12 @@
+import { Livro } from './livro.js';
+
+// Mantém a sequência de IDs independente do tamanho do acervo,
+// evitando identificadores duplicados após remoções
+let proximoIdLivro = 1;
+
 const dadosBiblioteca = {
     livros: [
-        {
-            id: 1,
-            titulo: "O Grande Gatsby",
-            autor: "F. Scott Fitzgerald",
-            ano: 1925,
-            genero: "Ficção",
-            lido: false,
-            avaliacao: 0,
-            emprestado: false,
-            emprestadoPara: "",
-            dataEmprestimo: ""
-        }
+        new Livro(proximoIdLivro++, "O Grande Gatsby", "F. Scott Fitzgerald", 1925, "Ficção")
     ],
     leitores: [
         {
@@ -37,29 +32,24 @@ function gerenciarBiblioteca(acoes, dados) {
                 resultados.push(dadosBiblioteca.leitores);
                 break;
 
-            // Cadastra um livro com os dados informados e inicializa seu estado
+            // Instancia um novo livro e o adiciona ao acervo
             case 'adicionarLivro': {
                 const { titulo, autor, ano, genero } = dadosAtuais;
 
-                const novoLivro = {
-                    id: dadosBiblioteca.livros.length + 1,
+                const novoLivro = new Livro(
+                    proximoIdLivro++,
                     titulo,
                     autor,
                     ano,
-                    genero,
-                    lido: false,
-                    avaliacao: 0,
-                    emprestado: false,
-                    emprestadoPara: "",
-                    dataEmprestimo: ""
-                };
+                    genero
+                );
 
                 dadosBiblioteca.livros.push(novoLivro);
                 resultados.push("Livro adicionado com sucesso!");
                 break;
             }
 
-            // Busca de livros por título, ignorando maiúsculas e minúsculas
+            // Localiza o livro por ID e delega a validação e atualização à instância
             case 'buscarPorTitulo': {
                 const termo = dadosAtuais.toLowerCase();
 
@@ -94,15 +84,13 @@ function gerenciarBiblioteca(acoes, dados) {
                     break;
                 }
 
-                if (!(avaliacao >= 1 && avaliacao <= 5)) {
-                    resultados.push("Avaliação inválida! Avalie entre 1 e 5.");
-                    break;
+                try {
+                    livro.marcarComoLido(avaliacao);
+                    resultados.push("Livro marcado como lido!");
+                } catch (error) {
+                    resultados.push(error.message);
                 }
 
-                livro.lido = true;
-                livro.avaliacao = avaliacao;
-
-                resultados.push("Livro marcado como lido!");
                 break;
             }
 
