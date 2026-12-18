@@ -1,18 +1,17 @@
 import { Livro } from './livro.js';
+import { Leitor } from './leitor.js';
 
 // Mantém a sequência de IDs independente do tamanho do acervo,
 // evitando identificadores duplicados após remoções
 let proximoIdLivro = 1;
 
+// Inicializa o acervo e os leitores com dados de exemplo
 const dadosBiblioteca = {
     livros: [
         new Livro(proximoIdLivro++, "O Grande Gatsby", "F. Scott Fitzgerald", 1925, "Ficção")
     ],
     leitores: [
-        {
-            nome: "John Smith",
-            generoFavorito: "Ficção"
-        }
+        new Leitor("John Smith", "Ficção")
     ]
 };
 
@@ -24,10 +23,12 @@ function gerenciarBiblioteca(acoes, dados) {
         const dadosAtuais = dados[i];
 
         switch (acaoAtual) {
+            // Retorna todos os livros cadastrados
             case 'listarLivros':
                 resultados.push(dadosBiblioteca.livros);
                 break;
 
+            // Retorna todos os leitores cadastrados
             case 'listarLeitores':
                 resultados.push(dadosBiblioteca.leitores);
                 break;
