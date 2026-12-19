@@ -14,7 +14,7 @@ export class Biblioteca {
         return [...this.#leitores];
     }
 
-    adicionarLivro ({titulo, autor, ano, genero}) {
+    adicionarLivro({titulo, autor, ano, genero}) {
         const novoLivro = new Livro(
             this.#proximoIdLivro++,
             titulo,
@@ -41,7 +41,7 @@ export class Biblioteca {
         );
     }
 
-    marcarComoLido ({ idLivro, avaliacao}) {
+    marcarComoLido({ idLivro, avaliacao}) {
         const livro = this.#livros.find(livro => livro.id === idLivro);
 
         if (!livro) {
@@ -51,9 +51,9 @@ export class Biblioteca {
         livro.marcarComoLido(avaliacao);
     }
 
-    adicionarLeitor ({ nome, generoFavorito }) {
+    adicionarLeitor({ nome, generoFavorito }) {
         const novoLeitor = new Leitor(nome, generoFavorito);
-        
+
         this.#leitores.push(novoLeitor);
         return novoLeitor;
     }

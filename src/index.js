@@ -15,12 +15,36 @@ biblioteca.adicionarLeitor({
     generoFavorito: "Ficção"
 });
 
-function gerenciarBiblioteca(acoes, dados = []) {
+// Define as ações que exigem dados de entrada
+const acoesComDados = new Set([
+    'adicionarLivro',
+    'adicionarLeitor',
+    'buscarPorTitulo',
+    'filtrarPorGenero',
+    'marcarComoLido'
+]);
+
+export function gerenciarBiblioteca(acoes, dados = []) {
     const resultados = [];
 
     for (let i = 0; i < acoes.length; i++) {
         const acaoAtual = acoes[i];
         const dadosAtuais = dados[i];
+
+        // Ignora ações sem os dados obrigatórios e continua o processamento
+        if (acoesComDados.has(acaoAtual) && dadosAtuais == null) {
+            resultados.push("Dados da ação não informados!");
+            continue;
+        }
+
+        // Valida o tipo de entrada das operações de busca
+        const exigeTexto = acaoAtual === 'buscarPorTitulo' ||
+            acaoAtual === 'filtrarPorGenero';
+
+        if (exigeTexto && typeof dadosAtuais !== 'string') {
+            resultados.push("O termo de busca deve ser um texto!");
+            continue;
+        }
 
         switch (acaoAtual) {
             // Retorna todos os livros cadastrados
