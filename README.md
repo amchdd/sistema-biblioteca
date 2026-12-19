@@ -21,7 +21,7 @@ As versões anteriores permanecerão disponíveis para consulta, permitindo anal
 - [x] Filtragem por gênero
 - [x] Avaliação de livros
 - [x] Marcação de livros como lidos
-- [ ] Cadastro de leitores
+- [x] Cadastro de leitores
 - [ ] Empréstimo de livros
 - [ ] Devolução de livros
 
@@ -31,7 +31,7 @@ As versões anteriores permanecerão disponíveis para consulta, permitindo anal
 |---|---|---|
 | v0.1 | Implementação inicial em JavaScript | Concluída |
 | v0.2 | Métodos avançados de array e refatoração | Concluída |
-| v0.3 | Programação orientada a objetos | Planejada |
+| v0.3 | Programação orientada a objetos | Concluída |
 | v0.4 | Migração para TypeScript | Planejada |
 | v0.5 | Backend com Node.js e API REST | Planejada |
 | v0.6 | Integração com banco de dados SQL | Planejada |
