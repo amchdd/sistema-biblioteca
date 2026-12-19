@@ -1,116 +1,60 @@
-const dadosBiblioteca = {
-    livros: [
-        {
-            id: 1,
-            titulo: "O Grande Gatsby",
-            autor: "F. Scott Fitzgerald",
-            ano: 1925,
-            genero: "Ficção",
-            lido: false,
-            avaliacao: 0,
-            emprestado: false,
-            emprestadoPara: "",
-            dataEmprestimo: ""
-        }
-    ],
-    leitores: [
-        {
-            nome: "John Smith",
-            generoFavorito: "Ficção"
-        }
-    ]
-};
+import { Livro } from './livro.js';
+import { Leitor } from './leitor.js';
 
-function gerenciarBiblioteca(acoes, dados) {
-    const resultados = [];
+export class Biblioteca {
+    #livros = [];
+    #leitores = [];
+    #proximoIdLivro = 1;
 
-    for (let i = 0; i < acoes.length; i++) {
-        const acaoAtual = acoes[i];
-        const dadosAtuais = dados[i];
-
-        switch (acaoAtual) {
-            case 'listarLivros':
-                resultados.push(dadosBiblioteca.livros);
-                break;
-
-            case 'listarLeitores':
-                resultados.push(dadosBiblioteca.leitores);
-                break;
-
-            // Cadastra um livro com os dados informados e inicializa seu estado
-            case 'adicionarLivro': {
-                const { titulo, autor, ano, genero } = dadosAtuais;
-
-                const novoLivro = {
-                    id: dadosBiblioteca.livros.length + 1,
-                    titulo,
-                    autor,
-                    ano,
-                    genero,
-                    lido: false,
-                    avaliacao: 0,
-                    emprestado: false,
-                    emprestadoPara: "",
-                    dataEmprestimo: ""
-                };
-
-                dadosBiblioteca.livros.push(novoLivro);
-                resultados.push("Livro adicionado com sucesso!");
-                break;
-            }
-
-            // Busca de livros por título, ignorando maiúsculas e minúsculas
-            case 'buscarPorTitulo': {
-                const termo = dadosAtuais.toLowerCase();
-
-                const resultadosFiltrados = dadosBiblioteca.livros.filter(
-                    livro => livro.titulo.toLowerCase().includes(termo)
-                );
-
-                resultados.push(resultadosFiltrados);
-                break;
-            }
-
-            // Filtra livros pelo gênero informado
-            case 'filtrarPorGenero': {
-                const resultadosFiltrados = dadosBiblioteca.livros.filter(
-                    livro => livro.genero.includes(dadosAtuais)
-                );
-
-                resultados.push(resultadosFiltrados);
-                break;
-            }
-
-            // Marca o livro como lido após validar sua existência e avaliação
-            case 'marcarComoLido': {
-                const { idLivro, avaliacao } = dadosAtuais;
-
-                const livro = dadosBiblioteca.livros.find(
-                    livro => livro.id === idLivro
-                );
-
-                if (!livro) {
-                    resultados.push("Livro não encontrado!");
-                    break;
-                }
-
-                if (!(avaliacao >= 1 && avaliacao <= 5)) {
-                    resultados.push("Avaliação inválida! Avalie entre 1 e 5.");
-                    break;
-                }
-
-                livro.lido = true;
-                livro.avaliacao = avaliacao;
-
-                resultados.push("Livro marcado como lido!");
-                break;
-            }
-
-            default:
-                resultados.push("Ação inválida!");
-                break;
-        }
+    listarLivros() {
+        return [...this.#livros];
     }
 
-    return resultados;
+    listarLeitores() {
+        return [...this.#leitores];
+    }
+
+    adicionarLivro({titulo, autor, ano, genero}) {
+        const novoLivro = new Livro(
+            this.#proximoIdLivro++,
+            titulo,
+            autor,
+            ano,
+            genero
+        );
+
+        this.#livros.push(novoLivro);
+        return novoLivro;
+    }
+
+    buscarPorTitulo(termo) {
+        const termoNormalizado = termo.toLowerCase();
+
+        return this.#livros.filter(
+            livro => livro.titulo.toLowerCase().includes(termoNormalizado)
+        );
+    }
+
+    filtrarPorGenero(genero) {
+        return this.#livros.filter(
+            livro => livro.genero.includes(genero)
+        );
+    }
+
+    marcarComoLido({ idLivro, avaliacao}) {
+        const livro = this.#livros.find(livro => livro.id === idLivro);
+
+        if (!livro) {
+            throw new Error("Livro não encontrado!");
+        }
+
+        livro.marcarComoLido(avaliacao);
+    }
+
+    adicionarLeitor({ nome, generoFavorito }) {
+        const novoLeitor = new Leitor(nome, generoFavorito);
+
+        this.#leitores.push(novoLeitor);
+        return novoLeitor;
+    }
 }
